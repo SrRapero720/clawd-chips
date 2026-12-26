@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Clawd Chips preview</title>
+<style>
+  :root { color-scheme: dark }
+  :root.light { color-scheme: light }
+  body { margin: 0; height: 100vh; overflow: hidden; background: light-dark(#f1e7dc, #14100d); font: 13px system-ui }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: inherit }
+  form { position: fixed; left: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 8px; background: light-dark(#fffc, #000c); color: light-dark(#222, #eee) }
+  output { min-width: 110px }
+</style>
+<form>
+  <select name="model" title="Core model"><option>claude-mythos-5-2<option>claude-fable-5-2<option selected>claude-opus-5-6<option>claude-opus-5-5<option>claude-sonnet-5-5<option>claude-haiku-5-5</select>
+  <select name="effort" title="Thinking level"><option>low<option>medium<option selected>high<option>xhigh<option>max</select>
+  <label><input type="checkbox" name="main">Working</label>
+  <label><input type="checkbox" name="ultra">Ultra</label>
+  <label><input type="checkbox" name="s1">Mythos</label><label><input type="checkbox" name="s2">Opus</label><label><input type="checkbox" name="s3">Sonnet</label><label><input type="checkbox" name="s4">Haiku</label>
+  <select name="fx" title="Effect"><option value="">Effect<option>done<option>cut<option>fuse<option>fault<option>brownout<option>purge<option>irq<option>hold</select>
+  <label><input type="checkbox" name="light">Light</label>
+  <output></output>
+</form>
+<script type="module">
+  import { BOARD } from '/clawd-chips/hooks/board.js'
+  import { EMPTY, SITES, createScene, retarget, seat, spark } from '/clawd-chips/hooks/chips.js'
+
+  const scene = createScene(BOARD)
+  const form = document.forms[0]
+  let board = EMPTY
+  let frame
+  const draw = () => {
+    const { model, effort, main, ultra, light, fx } = form.elements
+    const loop = { turnId: 't', model: '', effort: effort.value, isUltra: ultra.checked }
+    const loops = main.checked ? { main: { ...loop, site: 0 } } : {}
+    for (let site = 1; site < SITES.length; site++) if (form.elements[`s${site}`].checked) loops[`a${site}`] = { ...loop, site }
+    const now = Date.now()
+    board = retarget(seat(board, model.value, now), now, loops)
+    if (fx.value !== '') board = spark(board, { kind: fx.value, site: 0, atMs: now })
+    fx.value = ''
+    document.documentElement.classList.toggle('light', light.checked)
+    const source = scene(board)
+    const next = document.createElement('iframe')
+    next.sandbox = ''
+    next.srcdoc = `<meta name="color-scheme" content="${light.checked ? 'light' : 'dark'}"><style>:root{color-scheme:${light.checked ? 'light' : 'dark'}}body{margin:0}svg{position:fixed;inset:0;width:100%;height:100%}</style>${source}`
+    next.onload = () => {
+      frame?.remove()
+      frame = next
+    }
+    document.body.prepend(next)
+    form.querySelector('output').textContent = `${(source.length / 1_024).toFixed(1)} KB, ${board.clock.paces.map(pace => pace.to.toFixed(2)).join(' ')} beats/s`
+  }
+  form.addEventListener('change', draw)
+  window.play = values => {
+    for (const [name, value] of Object.entries(values)) if (typeof value === 'boolean') form.elements[name].checked = value; else form.elements[name].value = value
+    draw()
+  }
+  draw()
+</script>
