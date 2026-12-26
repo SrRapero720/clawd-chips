@@ -18,7 +18,8 @@ It brings its own orange colors, for dark and light mode. The board draws in the
 
 <h1 style="color: #EB622B;"><strong>📦 INSTALL</strong></h1>
 
-Pick one way, then start a new session and send it a message to see it.
+Pick one way, then start a new session and send it a message to see it. If you used `install.cmd` before
+and want another way now, uninstall it first.
 
 <h3 style="color: #EB622B;"><strong>🖥️ From the Claude app</strong></h3>
 
@@ -33,7 +34,7 @@ Pick one way, then start a new session and send it a message to see it.
 claude plugin install clawd-chips --marketplace SrRapero720/clawd-chips
 ```
 
-<h3 style="color: #EB622B;"><strong>🪟 On Windows, without commands</strong></h3>
+<h3 style="color: #EB622B;"><strong>💾 On Windows, without commands</strong></h3>
 
 1. On this page, press **Code**, then **Download ZIP**.
 2. Unzip it and open `install.cmd`.
@@ -86,7 +87,7 @@ If you used `install.cmd`, delete `.claude\mods\clawd-chips` from your user fold
 - 🔥 Red heat: `ultrathink` or `ultracode` is on for that chip. Its bits also run x3 faster
 - ✋ `HOLD` on a chip: a permission is waiting for you. It stays for up to 30 s
 - ⭕ Ring on the center chip: the turn ended. A red ring on any chip means an error there
-- 🪫 Amber light on the socket: a usage limit is at 85% or more
+- 🔋 Amber light on the socket: a usage limit is at 85% or more
 
 <h3 style="color: #EB622B;"><strong>📋 Command</strong></h3>
 
