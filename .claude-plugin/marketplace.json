@@ -1,0 +1,6 @@
+{
+  "name": "clawd-chips",
+  "description": "Animated chips theme for Claude",
+  "owner": { "name": "J-RAP" },
+  "plugins": [{ "name": "clawd-chips", "source": "./clawd-chips" }]
+}

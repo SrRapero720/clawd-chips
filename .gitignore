@@ -1,0 +1,7 @@
+/.claude
+/dist
+/drafts/*.png
+/drafts/*.svg
+*.log
+/token
+/token.*
