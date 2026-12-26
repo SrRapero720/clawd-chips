@@ -1,0 +1,16 @@
+# 📦 RELEASE 2.0.0
+- ✨ Added a center socket for the model you talk to, its chip slides in and out when you switch models
+- ✨ Added adapters so every chip fits the center socket
+- ✨ Added two way buses between all chips, with tracks to send and tracks to answer
+- ✨ Added small chips named after AI tools near the edges, always trading bits with the model you talk to, faster while it works
+- ✨ Added tracks that dive under others and zigzag delay tracks near the edges
+- ✨ Added a sleeping Clawd on every chip without agents, he wakes up when one runs
+- ✨ Added a tiny Opus 3 chip under the center socket, retired and always asleep
+- ✨ Added red heat and x3 faster bits when using `ultrathink` or `ultracode`
+- ✨ Improved bit speed, every chip follows the thinking level of its own agents
+- ✨ Improved bit direction, all bits run to the center while only agents work and turn around smoothly
+- ✨ Improved chip sizes and Clawd's orange, both follow how powerful the model is
+- 🛠️ Changed the theme name from Circuit Orange to Clawd Chips
+- 🛠️ Changed the `/circuit` command to `/chips`
+- 🐛 Fixed button text was hard to read when using the mouse over it
+- 🐛 Fixed links looked almost like normal text in light mode
