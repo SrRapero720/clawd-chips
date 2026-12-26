@@ -8,7 +8,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const { version } = JSON.parse(readFileSync(join(ROOT, 'clawd-chips/.claude-plugin/plugin.json'), 'utf8'))
 const STAGE = join(ROOT, 'dist/clawd-chips')
 const PACKAGE = join(ROOT, `dist/clawd-chips-${version}.zip`)
-const FILES = ['.claude-plugin/marketplace.json', 'clawd-chips', 'docs', 'README.md', 'CHANGELOG.md', 'install.cmd']
+const FILES = ['.claude-plugin/marketplace.json', 'clawd-chips', 'docs', 'README.md', 'CHANGELOG.md', 'LICENSE.md', 'install.cmd']
 // TESTS STAY HOME, AND THE ENGINE WRITES ITS OWN TYPES WHEREVER THE MOD LANDS
 const LEFT_OUT = ['clawd-chips/tests', 'clawd-chips/.claude-plugin/types']
 

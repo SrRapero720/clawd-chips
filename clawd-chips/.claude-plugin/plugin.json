@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "description": "Animated chips that show Clawd hard at work inside each one",
   "author": { "name": "Claude" },
+  "license": "MIT",
   "keywords": ["theme", "clawd", "pcb", "animated"],
   "types": "./types/index.d.ts"
 }

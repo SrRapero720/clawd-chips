@@ -124,3 +124,10 @@ If you used `install.cmd`, delete `.claude\mods\clawd-chips` from your user fold
 - `clawd-chips/`: the theme and its tests
 - `drafts/`: the layouts of the board
 - `tools/`: what previews, draws and packs it. The commands are in [tools/README.md](tools/README.md)
+
+<h1 style="color: #EB622B;"><strong>⚖️ LICENSE</strong></h1>
+
+Clawd Chips is under the [_MIT License_](LICENSE.md). Copyright J-RAP.
+
+Use it, change it and sell it, as long as you keep that notice. It doesn't cover the names and looks of Claude and
+Clawd, which belong to Anthropic, nor `clawd-chips/hooks/make-colors.js`, which comes with Claude Code.
